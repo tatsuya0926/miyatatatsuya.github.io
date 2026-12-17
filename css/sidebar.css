@@ -1,25 +1,35 @@
+/* 横メニュー: 色付きの丸 + リンク文字を横に並べ、縦の中心をそろえる */
 .sidebar > ul{
-    margin-left: 1rem;
-    margin-top: 3rem;
-}
-
-.sideLink::marker {
-    font-size: 3.3rem;
-    line-height: 4rem;
+    margin: 3rem 0 0;
+    padding-left: 15px;
+    list-style: none;
 }
 
 .sideLink{
-    position: relative;
+    display: flex;
+    align-items: center;
+    /* 項目の間隔（1項目の高さ） */
+    height: 3.4rem;
+    font-size: 1rem;
 }
 
-.sideLink a {
-    position: absolute;
-    top: 1.6rem;
-    left: -0.7rem;
+/* 色付きの丸。色は下の .sideLinkXxx の color を使う */
+.sideLink::before{
+    content: "";
+    flex-shrink: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.25rem;
+    border-radius: 50%;
+    background-color: currentColor;
 }
 
 .sideLinkTop{
     color: #fbc4ae;
+}
+
+.sideLinkLang{
+    color: #e82626;
 }
 
 .sideLinkMovie{
@@ -57,13 +67,15 @@
         list-style: none;
     }
 
-    .sideLink a{
-        position: static;
+    .sideLink{
+        height: auto;
+        font-size: 1rem;
     }
 
-    /* 大きな色付きマーカーの代わりに小さな色付きの点を表示 */
+    /* 丸を小さめにする */
     .sideLink::before{
-        content: "●";
+        width: 0.8rem;
+        height: 0.8rem;
         margin-right: 0.3rem;
     }
 }
